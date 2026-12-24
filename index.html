@@ -259,12 +259,22 @@ header{width:min(1040px,calc(100% - 28px));background:rgba(9,27,24,.78)}
 .mail{display:table;margin:40px auto 0;padding-top:28px;border-top:1px solid var(--line);font-size:clamp(16px,2.2vw,28px);overflow-wrap:anywhere}
 .mail:hover{color:var(--ivory)}
 footer{padding:32px 0}
-/* full-page hover preview */
-.th-w{position:relative;aspect-ratio:4/3;container-type:size}
-.th-w .th{height:100%}
-.th-w .full{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transform:translateY(0);transition:transform .8s ease,opacity .3s}
-.th-w.has-full .full{opacity:1}
-.th-w.peek .full{transform:translateY(min(0px,calc(100cqh - 100%)));transition:transform var(--t,6s) linear .15s,opacity .3s}
+/* browser-frame preview with hover scroll */
+.th-w{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--card)}
+.th-w .bg{position:absolute;inset:-30px;background:center/cover;filter:blur(28px) saturate(1.2) brightness(.75)}
+.win{position:absolute;inset:6% 6% 6%;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 22px 44px -18px rgba(0,0,0,.65);transition:transform .4s}
+.wc:hover .win{transform:translateY(-4px)}
+.wbar{display:flex;align-items:center;gap:5px;padding:7px 12px;background:#eef1ef;color:#46534f;font:500 11px/1.4 ui-monospace,monospace;white-space:nowrap;overflow:hidden}
+.wbar i{flex:none;width:8px;height:8px;border-radius:50%;background:#c3ccc8}
+.wbar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis}
+.view{position:relative;flex:1;min-height:0;overflow:hidden;container-type:size}
+.view .th{width:100%;height:100%;aspect-ratio:auto;filter:none;background-position:top center}
+.wc:hover .view .th{transform:none}
+.view .full{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transform:translateY(0);transition:transform .8s ease,opacity .3s}
+.view.has-full .full{opacity:1}
+.view.peek .full{transform:translateY(min(0px,calc(100cqh - 100%)));transition:transform var(--t,6s) linear .15s,opacity .3s}
+.hint{position:absolute;right:10%;bottom:10%;padding:6px 14px;border-radius:99px;background:rgba(7,22,20,.82);color:var(--ivory);font:700 12px var(--b);opacity:0;transform:translateY(6px);transition:.3s;pointer-events:none}
+.wc:hover .th-w:has(.has-full) .hint{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}h1 span i,.ed,.hero p.sub,.cta,.wc{opacity:1!important;transform:none!important}}
 </style>
 </head>
@@ -410,7 +420,7 @@ const wg=$('#wg');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 // full-page preview: add a tall screenshot at images/full/<store-name>.jpg
 function peek(card,name){
-  const box=card.querySelector('.th-w'),src='images/full/'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.jpg';
+  const box=card.querySelector('.view'),src='images/full/'+name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.jpg';
   let img,over=false;
   const start=()=>{if(over&&img.complete&&img.naturalWidth){
     const travel=img.offsetHeight-box.clientHeight;
@@ -427,7 +437,7 @@ function render(){
   wg.innerHTML='';
   W.filter(w=>(filter==='all'||w[0]===filter)&&(all||!w[6])).forEach((w,i)=>{
     const c=document.createElement('article');c.className='wc';c.style.transitionDelay=(i%3)*90+'ms';
-    c.innerHTML=`<div class="th-w"><div class="th" style="background-image:url('${w[5]}')" role="img" aria-label="${w[1]} storefront"></div></div><div class="wb"><small>${w[2]}</small><h3>${w[1]}</h3><p>${w[3]}</p>${w[4]?`<a href="${w[4]}" target="_blank" rel="noopener">View store</a>`:'<em>Password-protected, opening soon</em>'}</div>`;
+    c.innerHTML=`<div class="th-w"><div class="bg" style="background-image:url('${w[5]}')"></div><div class="win"><div class="wbar" aria-hidden="true"><i></i><i></i><i></i><span>${w[4]?new URL(w[4]).hostname:'Opening soon'}</span></div><div class="view"><div class="th" style="background-image:url('${w[5]}')" role="img" aria-label="${w[1]} storefront"></div></div></div><span class="hint" aria-hidden="true">Hover to scroll</span></div><div class="wb"><small>${w[2]}</small><h3>${w[1]}</h3><p>${w[3]}</p>${w[4]?`<a href="${w[4]}" target="_blank" rel="noopener">View store</a>`:'<em>Password-protected, opening soon</em>'}</div>`;
     wg.append(c);io.observe(c);peek(c,w[1]);
   });
 }
