@@ -226,6 +226,27 @@ header{width:min(1040px,calc(100% - 28px));background:rgba(9,27,24,.78)}
 .cs h4:last-of-type{padding:22px 22px 0;border:0;border-radius:16px 16px 0 0;background:rgba(127,214,180,.08);color:var(--mint)}
 .cs p:last-child{margin:0;padding:10px 22px 22px;border-radius:0 0 16px 16px;background:rgba(127,214,180,.08);color:var(--ivory)}
 @media(max-width:1000px){.cs{grid-template-columns:minmax(0,1fr)}.cs article{display:block;padding:28px}.cs small{display:inline-block;margin-bottom:24px}}
+/* process + review */
+#process{padding:100px 0 60px!important;position:relative;z-index:1}
+#process .wrap{max-width:none;padding:0 clamp(16px,2.5vw,48px)}
+#process h2{max-width:none;margin:0;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.pr{margin-top:40px;gap:16px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.pr::before,.pr .ln2{top:61px;left:32px;height:1px;z-index:1}
+.pr::before{right:32px;left:32px}
+.pr.in .ln2{width:calc(80% - 8px)}
+.pr div{z-index:2;padding:36px 28px 32px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(165deg,#102a26,#0a1c19 70%);transition:transform .35s,border-color .35s}
+.pr::before,.pr .ln2{z-index:3;display:none}
+.pr div:hover{transform:translateY(-5px);border-color:rgba(232,176,74,.45)}
+.pr span{width:52px;height:52px;margin-bottom:44px;border-width:1px;border-color:rgba(232,176,74,.45);background:rgba(232,176,74,.08)}
+.pr div:not(:last-of-type)::after{content:"";position:absolute;top:62px;left:96px;right:20px;height:1px;background:linear-gradient(90deg,rgba(232,176,74,.55),rgba(232,176,74,.05))}
+.pr h3{font-size:clamp(18px,1.35vw,23px);margin-bottom:10px}
+.pr p{font-size:15px}
+.qt{max-width:none;margin-top:20px;padding:clamp(28px,4vw,64px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end;border-radius:24px;background:radial-gradient(ellipse at 0 0,#173d35,#0b1f1b 65%);position:relative}
+.qt p{font-size:clamp(22px,2.3vw,36px);max-width:44ch}
+.qt cite{margin:0;padding-left:32px;border-left:1px solid var(--line);font-size:15px}
+.qt cite b{display:block;font-size:22px;letter-spacing:.12em;margin-bottom:8px}
+@media(max-width:1100px){.pr{grid-template-columns:repeat(2,minmax(0,1fr))}.pr div:last-of-type{grid-column:1/-1}.pr div::after{display:none}}
+@media(max-width:700px){.pr{grid-template-columns:minmax(0,1fr)}.pr span{margin-bottom:24px}.qt{grid-template-columns:minmax(0,1fr)}.qt cite{padding:24px 0 0;border:0;border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}h1 span i,.ed,.hero p.sub,.cta,.wc{opacity:1!important;transform:none!important}}
 </style>
 </head>
