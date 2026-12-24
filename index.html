@@ -106,11 +106,7 @@ h1{font-size:clamp(40px,4.9vw,80px);line-height:1.06;letter-spacing:-.03em;margi
 .stat span{color:var(--mute);font-size:15px}
 @media(max-width:700px){.stats{grid-template-columns:1fr}}
 
-.sv{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
-.sv div{padding:30px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,var(--bg2),var(--bg));transition:border-color .3s,transform .3s}
-.sv div:hover{border-color:var(--mint);transform:translateY(-6px)}
-.sv h3{font-size:21px;margin-bottom:10px}.sv p{color:var(--mute);font-size:15px}
-@media(max-width:860px){.sv{grid-template-columns:1fr 1fr}}@media(max-width:540px){.sv{grid-template-columns:1fr}}
+.sv{display:grid}
 
 .fl{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 30px}
 .fl button{padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font:500 14px var(--b);transition:.2s}
@@ -176,6 +172,23 @@ header{width:min(1040px,calc(100% - 28px));background:rgba(9,27,24,.78)}
 @media(max-width:1200px){.wg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:84px 0}}
 @media(max-width:580px){.wg{grid-template-columns:minmax(0,1fr)}}
+/* services */
+#services{padding:100px 0 60px;position:relative;z-index:1}
+#services .wrap{max-width:none;padding:0 clamp(16px,2.5vw,48px)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding-bottom:40px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.shead h2{margin:0;max-width:20ch;text-wrap:balance}.shead .sub{max-width:40ch}
+.sv{margin:0;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sv article{position:relative;overflow:hidden;padding:36px;min-height:300px;display:flex;flex-direction:column;border-radius:24px;border:1px solid var(--line);background:linear-gradient(165deg,#102a26,#0a1c19 70%);box-shadow:inset 0 1px 0 rgba(243,239,230,.05);transition:border-color .35s,transform .35s}
+.sv article::after{content:"";position:absolute;width:320px;height:320px;right:-140px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(232,176,74,.2),transparent 68%);opacity:0;transition:opacity .4s}
+.sv article:hover{border-color:rgba(232,176,74,.45);transform:translateY(-5px)}
+.sv article:hover::after{opacity:1}
+.sv .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:auto;padding-bottom:48px}
+.sv svg{width:56px;height:56px;padding:14px;border-radius:16px;border:1px solid rgba(232,176,74,.3);background:rgba(232,176,74,.08);fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sv .top span{font:500 14px var(--d);color:var(--mute);letter-spacing:.08em}
+.sv h3{font-size:clamp(22px,1.8vw,30px);margin-bottom:12px}
+.sv p{font-size:16px;max-width:42ch;color:var(--mute);min-height:3.3em}
+@media(max-width:960px){.sv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sv{grid-template-columns:minmax(0,1fr)}.sv article{min-height:0;padding:28px}.sv .top{padding-bottom:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}h1 span i,.ed,.hero p.sub,.cta,.wc{opacity:1!important;transform:none!important}}
 </style>
 </head>
@@ -238,15 +251,15 @@ header{width:min(1040px,calc(100% - 28px));background:rgba(9,27,24,.78)}
   </div>
 </div></section>
 
-<section id="services" style="padding-top:20px"><div class="wrap">
-  <h2>Everything a growing store needs.</h2>
+<section id="services"><div class="wrap">
+  <div class="shead"><h2>Everything a growing store needs.</h2><p class="sub">From a single bug fix to custom sections and conversion improvements, built around your current theme.</p></div>
   <div class="sv">
-    <div><h3>Store design</h3><p>Custom storefront design focused on usability, branding and conversions.</p></div>
-    <div><h3>Custom Liquid</h3><p>Sections, blocks, dynamic content and advanced theme functionality.</p></div>
-    <div><h3>Theme customization</h3><p>Dawn, Minimog, Prestige and more, tailored to your exact requirements.</p></div>
-    <div><h3>Conversion optimization</h3><p>Better product pages, landing pages, CTAs, navigation and customer journeys.</p></div>
-    <div><h3>Mobile optimization</h3><p>Layouts that work properly across mobile, tablet and desktop.</p></div>
-    <div><h3>Bug fixes</h3><p>Fast fixes for layout issues, Liquid errors and responsive problems.</p></div>
+    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span aria-hidden="true">01</span></div><h3>Store design</h3><p>Custom storefront design focused on usability, branding and conversions.</p></article>
+    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span aria-hidden="true">02</span></div><h3>Custom Liquid</h3><p>Sections, blocks, dynamic content and advanced theme functionality.</p></article>
+    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span aria-hidden="true">03</span></div><h3>Theme customization</h3><p>Dawn, Minimog, Prestige and more, tailored to your exact requirements.</p></article>
+    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span aria-hidden="true">04</span></div><h3>Conversion optimization</h3><p>Better product pages, landing pages, CTAs, navigation and customer journeys.</p></article>
+    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><span aria-hidden="true">05</span></div><h3>Mobile optimization</h3><p>Layouts that work properly across mobile, tablet and desktop.</p></article>
+    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6a4 4 0 0 0-5 5L4 16.5 7.5 20l5.5-5.5a4 4 0 0 0 5-5l-2.8 2.8-3-.7-.7-3z"/></svg><span aria-hidden="true">06</span></div><h3>Bug fixes</h3><p>Fast fixes for layout issues, Liquid errors and responsive problems.</p></article>
   </div>
 </div></section>
 
