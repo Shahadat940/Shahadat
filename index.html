@@ -380,6 +380,46 @@ header nav .btn{display:flex;align-items:center;gap:10px;margin-left:clamp(0px,.
 .ax li{font-size:15px;gap:14px}.ax li i{width:38px;height:38px}.ax li i svg{width:20px;height:20px}.ax li span,.ax li:nth-child(even) span{max-width:none}
 .ax-st{margin-top:28px;grid-template-columns:1fr;height:auto;gap:12px}
 .ax .ax-s{padding:14px 20px}.ax .ax-s>svg{width:36px;height:36px}.ax .ax-s>div{margin-left:18px;padding-left:18px;height:58px}.ax .ax-s b{font-size:28px}.ax .ax-s span{font-size:14px}}
+/* services: reference layout on a 1672x941 canvas */
+#services.sx{padding:0}
+.sx{--u:min(.0598vw,.10627svh);overflow:hidden;position:relative;z-index:1;font-family:Inter,var(--b);color:#fff;display:flex;justify-content:center;align-items:center;min-height:100svh;background:radial-gradient(35% 45% at 100% 8%,rgba(30,110,60,.4),transparent 70%),radial-gradient(45% 40% at 30% 0%,rgba(20,100,55,.35),transparent 70%),linear-gradient(var(--bg),#02190f 8%,#02190f 92%,var(--bg))}
+.sx-c{position:relative;width:calc(1672*var(--u));height:calc(941*var(--u))}
+.sx-c::before,.sx-c::after{content:"";position:absolute;border-radius:50%;border:1px solid transparent;pointer-events:none}
+.sx-c::before{left:calc(100*var(--u));top:calc(-420*var(--u));width:calc(665*var(--u));height:calc(665*var(--u));border-right-color:rgba(90,190,120,.28)}
+.sx-c::after{left:calc(880*var(--u));top:calc(-90*var(--u));width:calc(800*var(--u));height:calc(800*var(--u));border-left-color:rgba(90,190,120,.22)}
+.sx-c>*{position:absolute;margin:0;z-index:1}
+.sx-badge{left:calc(126*var(--u));top:calc(55*var(--u));height:calc(47*var(--u));display:flex;align-items:center;padding:0 calc(21*var(--u));border:1px solid rgba(74,222,90,.22);border-radius:99px;background:rgba(12,60,36,.45);font-weight:600;font-size:calc(20*var(--u))}
+.sx-badge::before{content:"";position:absolute;right:calc(100% + 10*var(--u));top:50%;margin-top:calc(-3*var(--u));width:calc(54*var(--u));height:calc(6*var(--u));border-radius:9px;background:#e9b824}
+.sx h2{left:calc(62*var(--u));top:calc(122*var(--u));max-width:none;font:800 calc(70*var(--u))/1.07 Inter,var(--b);letter-spacing:-.025em;white-space:nowrap;color:#f8f5ef}
+.sx h2 em{font-style:normal;color:#f9c558}
+.sx-p{left:calc(1018*var(--u));top:calc(172*var(--u));padding:calc(4*var(--u)) 0 calc(4*var(--u)) calc(38*var(--u));border-left:calc(3*var(--u)) solid #e9b84a;font-size:calc(21*var(--u));line-height:1.6;color:#d3ddd7;white-space:nowrap}
+.sx-g{left:calc(48*var(--u));top:calc(328*var(--u));display:grid;grid-template-columns:calc(503*var(--u)) calc(510*var(--u)) calc(506*var(--u));grid-auto-rows:calc(255*var(--u));gap:calc(32*var(--u)) calc(32.5*var(--u))}
+.sx article{position:relative;display:block;margin:0;padding:calc(30*var(--u)) calc(40*var(--u));min-height:0;border:1px solid rgba(150,230,170,.14);border-radius:calc(28*var(--u));background:linear-gradient(160deg,rgba(14,70,42,.62),rgba(5,38,23,.75) 60%);box-shadow:0 calc(14*var(--u)) calc(34*var(--u)) rgba(0,0,0,.28);transition:transform .25s,border-color .25s}
+.sx article:hover{transform:translateY(-5px);border-color:rgba(249,197,88,.55)}
+.sx svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sx .sx-i{display:grid;place-items:center;width:calc(76*var(--u));height:calc(74*var(--u));border-radius:calc(18*var(--u));border:1px solid rgba(190,220,120,.2);background:rgba(120,120,30,.16);color:#f9c558}
+.sx .sx-i svg{width:calc(46*var(--u));height:calc(46*var(--u))}
+.sx article>span{position:absolute;right:calc(40*var(--u));top:calc(38*var(--u));font-weight:700;font-size:calc(21*var(--u));color:#8fa297}
+.sx h3{margin:calc(27*var(--u)) 0 0;font:700 calc(30*var(--u))/1.3 Inter,var(--b);letter-spacing:-.022em;white-space:nowrap;color:#fff}
+.sx article p{margin:calc(6*var(--u)) 0 0;max-width:calc(360*var(--u));font-size:calc(17*var(--u));line-height:1.6;color:#d3ddd7}
+.sx article a{position:absolute;right:calc(24*var(--u));bottom:calc(31*var(--u));display:grid;place-items:center;width:calc(53*var(--u));height:calc(53*var(--u));border-radius:50%;border:1px solid rgba(150,230,170,.16);background:rgba(20,80,48,.4);color:#f9c558;transition:.25s}
+.sx article a:hover,.sx article:hover a{background:#f9c558;color:#15120a}
+.sx article a svg{width:calc(27*var(--u));height:calc(27*var(--u));stroke-width:2.400}
+@media(max-width:980px){
+#services.sx{padding:60px 20px}
+.sx{display:block;min-height:0;--u:1px}
+.sx-c{width:auto;height:auto;max-width:720px;margin:0 auto}.sx-c::before,.sx-c::after{display:none}
+.sx-c>*{position:static}
+.sx-badge{display:inline-flex;position:relative;left:0;top:0;margin-left:44px;height:36px;font-size:14px}.sx-badge::before{width:34px;height:4px;margin-top:-2px}
+.sx h2{margin-top:18px;font-size:min(9.2vw,52px);white-space:normal}.sx h2 br{display:none}
+.sx-p{margin-top:18px;padding:2px 0 2px 18px;border-left-width:3px;font-size:16px;white-space:normal}.sx-p br{display:none}
+.sx-g{margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));grid-auto-rows:auto;gap:16px}
+.sx article{padding:24px 24px 26px;border-radius:22px}
+.sx .sx-i{width:56px;height:56px;border-radius:14px}.sx .sx-i svg{width:32px;height:32px}
+.sx article>span{right:24px;top:28px;font-size:16px}
+.sx h3{margin-top:20px;font-size:22px;white-space:normal}
+.sx article p{margin-top:8px;font-size:15px;max-width:none;padding-right:56px}
+.sx article a{right:20px;bottom:22px;width:42px;height:42px}.sx article a svg{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}h1 span i,.ed,.hero p.sub,.cta,.wc{opacity:1!important;transform:none!important}}
 /* card preview stays a slow scroll: it only runs while the visitor hovers */
 @media(prefers-reduced-motion:reduce){.view.peek .full{transition-duration:var(--t,12s),.3s!important;transition-delay:.15s,0s!important}}
@@ -433,16 +473,11 @@ header nav .btn{display:flex;align-items:center;gap:10px;margin-left:clamp(0px,.
   </div>
 </div></section>
 
-<section id="services"><div class="wrap">
-  <div class="shead"><h2>Everything a growing store needs.</h2><p class="sub">From a single bug fix to custom sections and conversion improvements, built around your current theme.</p></div>
-  <div class="sv">
-    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span aria-hidden="true">01</span></div><h3>Store design</h3><p>Custom storefront design focused on usability, branding and conversions.</p></article>
-    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span aria-hidden="true">02</span></div><h3>Custom Liquid</h3><p>Sections, blocks, dynamic content and advanced theme functionality.</p></article>
-    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span aria-hidden="true">03</span></div><h3>Theme customization</h3><p>Dawn, Minimog, Prestige and more, tailored to your exact requirements.</p></article>
-    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><span aria-hidden="true">04</span></div><h3>Conversion optimization</h3><p>Better product pages, landing pages, CTAs, navigation and customer journeys.</p></article>
-    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><span aria-hidden="true">05</span></div><h3>Mobile optimization</h3><p>Layouts that work properly across mobile, tablet and desktop.</p></article>
-    <article><div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6a4 4 0 0 0-5 5L4 16.5 7.5 20l5.5-5.5a4 4 0 0 0 5-5l-2.8 2.8-3-.7-.7-3z"/></svg><span aria-hidden="true">06</span></div><h3>Bug fixes</h3><p>Fast fixes for layout issues, Liquid errors and responsive problems.</p></article>
-  </div>
+<section id="services" class="sx"><div class="sx-c">
+  <p class="sx-badge">Services</p>
+  <h2>Everything a<br> growing store <em>needs.</em></h2>
+  <p class="sx-p">From a single bug fix to custom sections and conversion<br> improvements, built around your current theme.</p>
+  <div class="sx-g"><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 9l2-5h14l2 5c0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0zM9 20v-5h6v5"/></svg></i><span aria-hidden="true">01</span><h3>Store design</h3><p>Custom storefront design focused on usability, branding and conversions.</p><a href="#contact" aria-label="Ask about store design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg></i><span aria-hidden="true">02</span><h3>Custom Liquid</h3><p>Sections, blocks, dynamic content and advanced theme functionality.</p><a href="#contact" aria-label="Ask about custom liquid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3M12 7h9M3 17h9M18 17h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></i><span aria-hidden="true">03</span><h3>Theme customization</h3><p>Dawn, Minimog, Prestige and more, tailored to your exact requirements.</p><a href="#contact" aria-label="Ask about theme customization"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-3M9 20v-5M14 20v-7M19 20v-9M4 13l6-5 3 2 7-6M15 4h5v5"/></svg></i><span aria-hidden="true">04</span><h3>Conversion optimization</h3><p>Better product pages, landing pages, CTAs, navigation and customer journeys.</p><a href="#contact" aria-label="Ask about conversion optimization"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M11 18h2"/></svg></i><span aria-hidden="true">05</span><h3>Mobile optimization</h3><p>Layouts that work properly across mobile, tablet and desktop.</p><a href="#contact" aria-label="Ask about mobile optimization"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6a4 4 0 0 0-5 5L4 16.500 7.500 20l5.500-5.500a4 4 0 0 0 5-5l-2.800 2.800-3-.700-.700-3z"/></svg></i><span aria-hidden="true">06</span><h3>Bug fixes</h3><p>Fast fixes for layout issues, Liquid errors and responsive problems.</p><a href="#contact" aria-label="Ask about bug fixes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article></div>
 </div></section>
 
 <section id="work"><div class="wrap">
