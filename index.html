@@ -211,9 +211,6 @@ header{width:min(1040px,calc(100% - 28px));background:rgba(9,27,24,.78)}
 @media(max-width:900px){.ab{grid-template-columns:minmax(0,1fr)}.pic{min-height:0;aspect-ratio:1;width:100%;max-width:560px;margin:0}}
 @media(max-width:520px){.ab .stats{grid-template-columns:minmax(0,1fr)}}
 /* case studies */
-#cases{padding:100px 0 60px!important;position:relative;z-index:1}
-#cases .wrap{max-width:none;padding:0 clamp(16px,2.5vw,48px)}
-#cases h2{max-width:none;margin:0;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .cs{margin-top:40px;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:case}
 .cs article{counter-increment:case;display:grid;grid-template-rows:subgrid;grid-row:span 8;row-gap:0;align-content:start;padding:40px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(165deg,#102a26,#0a1c19 70%);box-shadow:inset 0 1px 0 rgba(243,239,230,.05);transition:border-color .35s,transform .35s}
 .cs article:hover{transform:translateY(-5px);border-color:rgba(232,176,74,.45)}
@@ -432,6 +429,60 @@ header nav .btn{display:flex;align-items:center;gap:10px;margin-left:clamp(0px,.
 #work.wx .wc:hover{border-color:rgba(249,197,88,.55)}
 #work.wx .wb h3{font-family:Inter,var(--b);letter-spacing:-.02em;color:#fff}#work.wx .wb p{color:#d3ddd7}
 #work.wx .fl button{font-family:Inter,var(--b)}#work.wx .fl button.on{background:#f3c25b;border-color:#f3c25b;color:#15120a}
+/* case studies: reference layout on a 1672x941 canvas */
+#cases.cx{padding:0}
+.cx{--u:min(.0598vw,.10627svh);overflow:hidden;position:relative;z-index:1;font-family:Inter,var(--b);color:#fff;display:flex;justify-content:center;align-items:center;min-height:100svh;background:radial-gradient(30% 35% at 12% 0%,rgba(30,120,60,.45),transparent 70%),radial-gradient(40% 40% at 70% 0%,rgba(40,110,50,.35),transparent 70%),linear-gradient(var(--bg),#02190f 6%,#02190f 94%,var(--bg))}
+.cx-c{position:relative;width:calc(1672*var(--u));height:calc(941*var(--u))}
+.cx-c::after{content:"";position:absolute;left:calc(1280*var(--u));top:calc(10*var(--u));width:calc(620*var(--u));height:calc(620*var(--u));border-radius:50%;border:1px solid transparent;border-top-color:rgba(201,166,75,.55);border-left-color:rgba(201,166,75,.4);pointer-events:none}
+.cx svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cx-h>*{position:absolute;margin:0;left:calc(64*var(--u));z-index:1}
+.cx-badge{top:calc(64*var(--u));display:flex;align-items:center;gap:calc(11*var(--u));height:calc(43*var(--u));padding:0 calc(18*var(--u)) 0 calc(15*var(--u));border:1px solid rgba(201,190,90,.45);border-radius:99px;font-size:calc(17*var(--u));font-weight:500}
+.cx-badge b{width:calc(18*var(--u));height:calc(18*var(--u));border-radius:50%;background:#f3c25b}
+.cx h2{top:calc(114*var(--u));max-width:none;white-space:nowrap;font:800 calc(62*var(--u))/1.2 Inter,var(--b);letter-spacing:-.028em;color:#f8f5ef}
+.cx h2 em{font-style:normal;color:#f9c558}
+.cx-sub{top:calc(198*var(--u));font-size:calc(19*var(--u));color:#d3ddd7;white-space:nowrap}
+.cx-h .cx-line{left:calc(887*var(--u));top:calc(165*var(--u));width:calc(580*var(--u));height:1px;background:rgba(200,215,205,.28)}
+.cx-h button{top:calc(130*var(--u));display:grid;place-items:center;width:calc(51*var(--u));height:calc(51*var(--u));padding:0;border-radius:50%;background:rgba(12,60,36,.4);border:1px solid rgba(255,255,255,.3);color:#fff;cursor:pointer;transition:.25s}
+.cx-h .cx-prev{left:calc(1490*var(--u))}.cx-h .cx-next{left:calc(1558*var(--u));border-color:#f3c25b;color:#f3c25b}
+.cx-h button:hover{background:#f3c25b;border-color:#f3c25b;color:#15120a}
+.cx-h button svg{width:calc(26*var(--u));height:calc(26*var(--u))}
+.cx-g{position:absolute;left:calc(37*var(--u));top:calc(257*var(--u));display:grid;grid-template-columns:calc(508*var(--u)) calc(525*var(--u)) calc(508*var(--u));gap:calc(28*var(--u));height:calc(630*var(--u))}
+.cx article{position:relative;display:block;margin:0;min-height:0;padding:0;border:1px solid rgba(170,230,190,.2);border-radius:calc(28*var(--u));background:linear-gradient(165deg,rgba(20,80,50,.6),rgba(5,40,24,.8) 55%);box-shadow:0 calc(14*var(--u)) calc(34*var(--u)) rgba(0,0,0,.3);transition:transform .25s,border-color .25s}
+.cx article:hover,.cx article.on{transform:translateY(-6px);border-color:#f3c25b}
+.cx .shot{position:absolute;left:calc(22*var(--u));right:calc(22*var(--u));top:calc(14*var(--u));height:calc(220*var(--u));border-radius:calc(14*var(--u));overflow:hidden;background:#eef0ef}
+.cx .shot i{display:block;height:calc(20*var(--u));background:radial-gradient(circle,#ff5f57 45%,transparent 50%) calc(9*var(--u)) 50%/calc(9*var(--u)) calc(9*var(--u)) no-repeat,radial-gradient(circle,#febc2e 45%,transparent 50%) calc(22*var(--u)) 50%/calc(9*var(--u)) calc(9*var(--u)) no-repeat,radial-gradient(circle,#28c840 45%,transparent 50%) calc(35*var(--u)) 50%/calc(9*var(--u)) calc(9*var(--u)) no-repeat}
+.cx .shot img{display:block;width:100%;height:calc(100% - 20*var(--u));object-fit:cover;object-position:top;transition:object-position 1s}
+.cx article:hover .shot img{object-position:bottom;transition:object-position 12s linear}
+.cx .num{position:absolute;right:calc(10*var(--u));top:calc(8*var(--u));display:grid;place-items:center;width:calc(66*var(--u));height:calc(62*var(--u));border-radius:calc(18*var(--u));background:#06291a;font-size:calc(31*var(--u));color:#f9c558}
+.cx article h3{position:absolute;left:calc(27*var(--u));top:calc(248*var(--u));margin:0;font:800 calc(27*var(--u))/1.25 Inter,var(--b);letter-spacing:-.022em;color:#fff;white-space:nowrap}
+.cx article small{position:absolute;left:calc(26*var(--u));top:calc(288*var(--u));display:flex;align-items:center;gap:calc(12*var(--u));height:calc(34*var(--u));padding:0 calc(14*var(--u)) 0 calc(11*var(--u));border:1px solid rgba(243,194,91,.7);border-radius:99px;font-size:calc(15*var(--u));font-weight:600;color:#f9c558}
+.cx article small svg{width:calc(19*var(--u));height:calc(19*var(--u))}
+.cx .bd{position:absolute;left:calc(27*var(--u));right:calc(25*var(--u));top:calc(332*var(--u));border-top:1px solid rgba(200,230,210,.2);padding-top:calc(14*var(--u))}
+.cx h4{margin:0;font:700 calc(14*var(--u))/1.4 Inter,var(--b);letter-spacing:.04em;text-transform:uppercase;color:#63e6b4}
+.cx article p{margin:calc(5*var(--u)) 0 0;font-size:calc(15.8*var(--u));line-height:1.52;color:#e3eae6}
+.cx .bd p+h4{margin-top:calc(19*var(--u))}
+.cx .res{position:absolute;left:calc(20*var(--u));right:calc(20*var(--u));bottom:calc(11*var(--u));height:calc(95*var(--u));display:flex;align-items:center;border:1px solid rgba(170,230,190,.12);border-radius:calc(18*var(--u));background:rgba(20,90,55,.32)}
+.cx .res>svg{width:calc(40*var(--u));height:calc(40*var(--u));margin:0 calc(22*var(--u));color:#f9c558;stroke-width:2.4}
+.cx .res>div{border-left:1px solid rgba(243,194,91,.45);padding:calc(2*var(--u)) calc(12*var(--u)) calc(2*var(--u)) calc(28*var(--u))}
+.cx .res p{font-size:calc(14.3*var(--u));line-height:1.55;margin-top:calc(2*var(--u))}
+@media(max-width:980px){
+#cases.cx{padding:60px 0}
+.cx{display:block;min-height:0;--u:1px}
+.cx-c{width:auto;height:auto}.cx-c::after{display:none}
+.cx-h{display:flex;flex-wrap:wrap;gap:0 12px;padding:0 20px}.cx-h>*{position:static}.cx-h .cx-line{display:none}
+.cx-badge{height:36px;font-size:14px;gap:9px;padding:0 15px}.cx-badge b{width:12px;height:12px}
+.cx h2{width:100%;margin-top:16px;font-size:min(9vw,48px);white-space:normal}
+.cx-sub{margin-top:12px;font-size:15px;white-space:normal}
+.cx-h button{width:44px;height:44px;margin-top:18px}.cx-h button svg{width:22px;height:22px}
+.cx-g{position:static;display:flex;height:auto;gap:16px;margin-top:20px;padding:8px 20px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px}
+.cx article{flex:0 0 min(86vw,420px);display:flex;flex-direction:column;align-items:flex-start;border-radius:22px;padding:14px;scroll-snap-align:start}
+.cx .shot,.cx .num,.cx article h3,.cx article small,.cx .bd,.cx .res{position:static}
+.cx .shot{align-self:stretch;height:200px;border-radius:12px}.cx .shot i{height:20px}.cx .shot img{height:180px}
+.cx .num{position:absolute;width:48px;height:44px;border-radius:14px;font-size:22px;right:8px;top:8px}
+.cx article h3{margin-top:16px;font-size:22px;white-space:normal}
+.cx article small{margin-top:10px;height:32px;font-size:13px;gap:8px;padding:0 12px}.cx article small svg{width:16px;height:16px}
+.cx .bd{align-self:stretch;margin:14px 0 16px;padding-top:12px}.cx h4{font-size:12px}.cx article p{font-size:14px}.cx .bd p+h4{margin-top:14px}
+.cx .res{align-self:stretch;height:auto;padding:14px 0;margin-top:auto}.cx .res>svg{width:28px;height:28px;margin:0 12px}.cx .res>div{padding:0 12px}.cx .res p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}h1 span i,.ed,.hero p.sub,.cta,.wc{opacity:1!important;transform:none!important}}
 /* card preview stays a slow scroll: it only runs while the visitor hovers */
 @media(prefers-reduced-motion:reduce){.view.peek .full{transition-duration:var(--t,12s),.3s!important;transition-delay:.15s,0s!important}}
@@ -502,22 +553,25 @@ header nav .btn{display:flex;align-items:center;gap:10px;margin-left:clamp(0px,.
   <div class="more"><button class="btn ghost" id="more">View all projects</button></div>
 </div></section>
 
-<section id="cases" style="padding-top:20px"><div class="wrap">
-  <h2>A closer look at three builds.</h2>
-  <div class="cs">
-    <article><h3>So Saap Chicken Skin</h3><small>Minimog theme</small>
-      <h4>Challenge</h4><p>The hero image cropped badly across devices and didn’t match the client’s reference design.</p>
-      <h4>What I did</h4><p>Rebuilt it as a schema-driven section with a split or full-background toggle, image fit and focal point controls.</p>
-      <h4>Result</h4><p>Matches the client’s reference and is fully adjustable from the theme editor.</p></article>
-    <article><h3>Russegear</h3><small>Creative theme</small>
-      <h4>Challenge</h4><p>Default sections didn’t match the design references for a graduation-season streetwear launch.</p>
-      <h4>What I did</h4><p>Built a collection grid, image-with-text and frequently-bought-together sections from scratch.</p>
-      <h4>Result</h4><p>Refined over several rounds until every section matched the reference, while staying editable.</p></article>
-    <article><h3>Blome Industrial</h3><small>Dawn theme</small>
-      <h4>Challenge</h4><p>Dawn’s hero gave no control over overlay strength or spacing for an industrial B2B brand.</p>
-      <h4>What I did</h4><p>Built a custom hero with opacity and padding exposed as customizer controls.</p>
-      <h4>Result</h4><p>The client adjusts the hero from the theme editor with no code changes.</p></article>
+<section id="cases" class="cx"><div class="cx-c">
+  <div class="cx-h">
+    <p class="cx-badge"><b></b>Case Studies</p>
+    <h2>A closer look at <em>three builds.</em></h2>
+    <p class="cx-sub">Real projects. Here’s how I helped brands build better Shopify stores.</p>
+    <span class="cx-line" aria-hidden="true"></span>
+    <button type="button" class="cx-prev" aria-label="Previous case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button type="button" class="cx-next" aria-label="Next case study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </div>
+  <div class="cx-g"><article><div class="shot"><i aria-hidden="true"></i><img data-shot="so-saap-chicken-skin" alt="So Saap Chicken Skin store homepage"></div><b class="num" aria-hidden="true">01</b>
+      <h3>So Saap Chicken Skin</h3><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Minimog theme</small>
+      <div class="bd"><h4>Challenge</h4><p>The hero image cropped badly across devices and didn’t match the client’s reference design.</p><h4>What I did</h4><p>Rebuilt it as a schema-driven section with a split or full-background toggle, image fit and focal point controls.</p></div>
+      <div class="res"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-4M9 20v-7M14 20v-9M19 20V9M4 11l6-5 3 3 7-6M15 3h5v5"/></svg><div><h4>Result</h4><p>Matches the client’s reference and is fully adjustable from the theme editor.</p></div></div></article><article><div class="shot"><i aria-hidden="true"></i><img data-shot="russegear" alt="Russegear store homepage"></div><b class="num" aria-hidden="true">02</b>
+      <h3>Russegear</h3><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Creative theme</small>
+      <div class="bd"><h4>Challenge</h4><p>Default sections didn’t match the design references for a graduation-season streetwear launch.</p><h4>What I did</h4><p>Built a collection grid, image-with-text and frequently-bought-together sections from scratch.</p></div>
+      <div class="res"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-4M9 20v-7M14 20v-9M19 20V9M4 11l6-5 3 3 7-6M15 3h5v5"/></svg><div><h4>Result</h4><p>Refined over several rounds until every section matched the reference, while staying editable.</p></div></div></article><article><div class="shot"><i aria-hidden="true"></i><img data-shot="blome-industrial" alt="Blome Industrial store homepage"></div><b class="num" aria-hidden="true">03</b>
+      <h3>Blome Industrial</h3><small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Dawn theme</small>
+      <div class="bd"><h4>Challenge</h4><p>Dawn’s hero gave no control over overlay strength or spacing for an industrial B2B brand.</p><h4>What I did</h4><p>Built a custom hero with opacity and padding exposed as customizer controls.</p></div>
+      <div class="res"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-4M9 20v-7M14 20v-9M19 20V9M4 11l6-5 3 3 7-6M15 3h5v5"/></svg><div><h4>Result</h4><p>The client adjusts the hero from the theme editor with no code changes.</p></div></div></article></div>
 </div></section>
 
 <section id="process" style="padding-top:20px"><div class="wrap">
@@ -599,6 +653,14 @@ nav.onclick=e=>{if(e.target.tagName==='A'){nav.classList.remove('open');tg.setAt
 addEventListener('pointermove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
 
 document.addEventListener('DOMContentLoaded',()=>{$('#hx-shot').src=(window.SHOTS&&SHOTS.agnb)||'images/full/agnb.jpg'});
+document.addEventListener('DOMContentLoaded',()=>{
+  $$('[data-shot]').forEach(m=>m.src=(window.SHOTS&&SHOTS[m.dataset.shot])||'images/full/'+m.dataset.shot+'.jpg');
+  const row=document.querySelector('.cx-g'),cards=[...row.children];let at=-1;
+  const go=d=>{at=at<0?(d>0?0:cards.length-1):(at+d+cards.length)%cards.length;
+    cards.forEach((c,x)=>c.classList.toggle('on',x===at));
+    row.scrollTo({left:cards[at].offsetLeft-cards[0].offsetLeft,behavior:'smooth'})};
+  document.querySelector('.cx-prev').onclick=()=>go(-1);document.querySelector('.cx-next').onclick=()=>go(1);
+});
 const hd=document.querySelector('header'),stick=()=>hd.classList.toggle('stuck',scrollY>30);addEventListener('scroll',stick,{passive:true});stick();
 
 
