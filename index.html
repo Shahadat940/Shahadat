@@ -275,7 +275,26 @@ footer{padding:32px 0}
 .view.peek .full{transform:translateY(min(0px,calc(100cqh - 100%)));transition:transform var(--t,6s) linear .15s,opacity .3s}
 .hint{position:absolute;right:10%;bottom:10%;padding:6px 14px;border-radius:99px;background:rgba(7,22,20,.82);color:var(--ivory);font:700 12px var(--b);opacity:0;transform:translateY(6px);transition:.3s;pointer-events:none}
 .wc:hover .th-w:has(.has-full) .hint{opacity:1;transform:none}
+/* hero showcase */
+h1{text-wrap:balance}
+.hero h1{font-size:clamp(40px,4.1vw,70px);line-height:1.08}
+.hero .wrap{max-width:1420px}
+.hero .g{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,4vw,72px)}
+.ed.show{max-width:720px}
+.show .bar a{margin-left:auto;font-size:12px;color:var(--gold);text-decoration:none}
+.sh-v{position:relative;aspect-ratio:16/11;overflow:hidden;container-type:size;background:var(--card)}
+.sh-v img{position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;transform:translateY(0);transition:opacity .6s}
+.sh-v img.on{opacity:1}
+.sh-v img.roll{transform:translateY(min(0px,calc(100cqh - 100%)));transition:transform 22s linear 1s,opacity .6s}
+.sh-t{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;border-top:1px solid var(--line)}
+.sh-t button{font:600 13px var(--b);color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;transition:.25s}
+.sh-t button:hover{border-color:var(--gold);color:var(--ivory)}
+.sh-t button.on{background:var(--gold);border-color:var(--gold);color:#241a05}
+@media(max-width:980px){.hero .g{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}h1 span i,.ed,.hero p.sub,.cta,.wc{opacity:1!important;transform:none!important}}
+/* card preview stays a slow scroll: it only runs while the visitor hovers */
+@media(prefers-reduced-motion:reduce){.view.peek .full{transition-duration:var(--t,12s),.3s!important;transition-delay:.15s,0s!important}}
+@media(prefers-reduced-motion:reduce){.sh-v img.roll{transition-duration:22s,.6s!important;transition-delay:.3s,0s!important}}
 </style>
 </head>
 <body>
@@ -299,17 +318,10 @@ footer{padding:32px 0}
     <p class="sub">Custom Liquid sections, theme customization and conversion-focused improvements, built so you can manage everything from the Shopify theme editor.</p>
     <div class="cta"><a class="btn gold" href="#work">See my work</a><a class="btn ghost" href="#contact">Start a project</a></div>
   </div>
-  <div class="ed" aria-label="Live theme editor demo">
-    <div class="bar"><i></i><i></i><i></i><span>Theme editor: Hero section</span></div>
-    <div class="pv" id="pv"><div class="ov" id="ov"></div>
-      <div class="ct" id="ct"><h3 id="ph">Made for slow evenings</h3><p>Soft, durable pieces designed for everyday living.</p><span class="pb" id="pb">Shop the collection</span></div></div>
-    <div class="ctl">
-      <div style="grid-column:1/-1"><label for="i-h">Heading</label><input type="text" id="i-h" value="Made for slow evenings" maxlength="30"></div>
-      <div><label for="i-o">Overlay</label><input type="range" id="i-o" min="0" max="80" value="45"></div>
-      <div><label for="i-p">Padding</label><input type="range" id="i-p" min="16" max="90" value="44"></div>
-      <div><label>Accent</label><div class="sw" id="sw"><button class="on" style="background:#e8b04a" data-c="#e8b04a" aria-label="Gold"></button><button style="background:#7fd6b4" data-c="#7fd6b4" aria-label="Mint"></button><button style="background:#f3efe6" data-c="#f3efe6" aria-label="Ivory"></button><button style="background:#ef7b6b" data-c="#ef7b6b" aria-label="Coral"></button></div></div>
-      <div><label>Layout</label><div class="tg" id="tgl"><button class="on" data-l="full">Full</button><button data-l="split">Split</button></div></div>
-    </div>
+  <div class="ed show" aria-label="Recent store work">
+    <div class="bar"><i></i><i></i><i></i><span id="sh-d">allgasnobrakes.de</span><a id="sh-a" href="https://allgasnobrakes.de/" target="_blank" rel="noopener">Visit store ↗</a></div>
+    <div class="sh-v" id="sh-v"></div>
+    <div class="sh-t" id="sh-t"></div>
   </div>
 </div></section>
 
@@ -424,7 +436,7 @@ function peek(card,name){
   let img,over=false;
   const start=()=>{if(over&&img.complete&&img.naturalWidth){
     const travel=img.offsetHeight-box.clientHeight;
-    img.style.setProperty('--t',Math.min(Math.max(travel/220,1.5),14)+'s');
+    img.style.setProperty('--t',Math.min(Math.max(travel/70,5),24)+'s');
     box.classList.add('has-full');img.offsetHeight;box.classList.add('peek')}};
   const on=()=>{over=true;
     if(!img){img=new Image();img.className='full';img.alt=name+' full page preview';img.onload=start;img.onerror=()=>img.remove();img.src=src();box.append(img)}
@@ -453,11 +465,30 @@ nav.onclick=e=>{if(e.target.tagName==='A'){nav.classList.remove('open');tg.setAt
 
 addEventListener('pointermove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
 
-$('#i-h').oninput=e=>$('#ph').textContent=e.target.value||'Made for slow evenings';
-$('#i-o').oninput=e=>$('#ov').style.opacity=e.target.value/100;
-$('#i-p').oninput=e=>$('#ct').style.padding=e.target.value*.8+'px 32px';
-$('#sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#sw button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#pb').style.background=b.dataset.c};
-$('#tgl').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#tgl button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#pv').classList.toggle('split',b.dataset.l==='split')};
+document.addEventListener('DOMContentLoaded',()=>{
+  const list=[['AGNB','agnb','allgasnobrakes.de'],['OVUM','ovum','ovum.co.za'],['Russegear','russegear','russegear.no'],['Milo & Nani','milo-and-nani','milonani.fr'],['DC3 Sports','dc3-sports','dc3sportsco.com']];
+  const view=$('#sh-v'),tabs=$('#sh-t'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let cur=-1,timer,hover=false;
+  const imgs=list.map(([n,k])=>{const m=new Image();m.alt=n+' homepage';m.src=(window.SHOTS&&SHOTS[k])||'images/full/'+k+'.jpg';view.append(m);return m});
+  tabs.innerHTML=list.map(([n])=>`<button type="button">${n}</button>`).join('');
+  const btns=[...tabs.children];
+  const roll=m=>{m.style.transitionDuration='';m.classList.add('roll')};
+  function show(n){
+    cur=(n+list.length)%list.length;
+    imgs.forEach((m,x)=>{m.classList.toggle('on',x===cur);if(x!==cur)setTimeout(()=>{if(x!==cur)m.classList.remove('roll')},700)});
+    btns.forEach((t,x)=>{t.classList.toggle('on',x===cur);t.setAttribute('aria-pressed',x===cur)});
+    $('#sh-d').textContent=list[cur][2];$('#sh-a').href='https://'+list[cur][2]+'/';
+    imgs[cur].classList.remove('roll');void imgs[cur].offsetHeight;
+    if(!calm)imgs[cur].decode().catch(()=>{}).then(()=>roll(imgs[cur]));
+    clearTimeout(timer);
+    if(!calm)timer=setTimeout(next,9000);
+  }
+  function next(){if(hover){timer=setTimeout(next,2000);return}show(cur+1)}
+  btns.forEach((t,x)=>t.onclick=()=>show(x));
+  view.onpointerenter=()=>{hover=true;if(calm)roll(imgs[cur])};
+  view.onpointerleave=()=>{hover=false;if(calm)imgs[cur].classList.remove('roll')};
+  show(0);
+});
 
 
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n,t0=performance.now();
