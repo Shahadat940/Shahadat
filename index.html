@@ -420,6 +420,18 @@ header nav .btn{display:flex;align-items:center;gap:10px;margin-left:clamp(0px,.
 .sx h3{margin-top:20px;font-size:22px;white-space:normal}
 .sx article p{margin-top:8px;font-size:15px;max-width:none;padding-right:56px}
 .sx article a{right:20px;bottom:22px;width:42px;height:42px}.sx article a svg{width:20px;height:20px}}
+/* work: same visual language as hero, about and services */
+#work.wx{padding:80px 0;font-family:Inter,var(--b);background:radial-gradient(35% 25% at 100% 0%,rgba(30,110,60,.35),transparent 70%),radial-gradient(35% 25% at 0% 60%,rgba(20,100,55,.3),transparent 70%),linear-gradient(var(--bg),#02190f 5%,#02190f 95%,var(--bg))}
+#work.wx .wrap{max-width:1672px;margin:0 auto;padding:0 clamp(16px,2.9vw,48px)}
+.wx-badge{display:table;position:relative;margin:0 auto 18px;padding:9px 21px;border:1px solid rgba(74,222,90,.25);border-radius:99px;background:rgba(12,60,36,.45);font-weight:600;font-size:15px;color:#fff}
+.wx-badge::before,.wx-badge::after{content:"";position:absolute;top:50%;margin-top:-2px;width:44px;height:4px;border-radius:9px;background:#e9b824}
+.wx-badge::before{right:calc(100% + 10px)}.wx-badge::after{left:calc(100% + 10px)}
+#work.wx h2{max-width:none;margin:0 auto;text-align:center;font:800 clamp(32px,4.2vw,70px)/1.1 Inter,var(--b);letter-spacing:-.025em;color:#f8f5ef}
+#work.wx h2 em{font-style:normal;color:#f9c558}
+#work.wx .wc{border:1px solid rgba(150,230,170,.14);border-radius:24px;background:linear-gradient(160deg,rgba(14,70,42,.62),rgba(5,38,23,.8) 60%);box-shadow:0 14px 34px rgba(0,0,0,.28)}
+#work.wx .wc:hover{border-color:rgba(249,197,88,.55)}
+#work.wx .wb h3{font-family:Inter,var(--b);letter-spacing:-.02em;color:#fff}#work.wx .wb p{color:#d3ddd7}
+#work.wx .fl button{font-family:Inter,var(--b)}#work.wx .fl button.on{background:#f3c25b;border-color:#f3c25b;color:#15120a}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}h1 span i,.ed,.hero p.sub,.cta,.wc{opacity:1!important;transform:none!important}}
 /* card preview stays a slow scroll: it only runs while the visitor hovers */
 @media(prefers-reduced-motion:reduce){.view.peek .full{transition-duration:var(--t,12s),.3s!important;transition-delay:.15s,0s!important}}
@@ -480,8 +492,9 @@ header nav .btn{display:flex;align-items:center;gap:10px;margin-left:clamp(0px,.
   <div class="sx-g"><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 9l2-5h14l2 5c0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0 0 3-4.500 3-4.500 0zM9 20v-5h6v5"/></svg></i><span aria-hidden="true">01</span><h3>Store design</h3><p>Custom storefront design focused on usability, branding and conversions.</p><a href="#contact" aria-label="Ask about store design"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg></i><span aria-hidden="true">02</span><h3>Custom Liquid</h3><p>Sections, blocks, dynamic content and advanced theme functionality.</p><a href="#contact" aria-label="Ask about custom liquid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3M12 7h9M3 17h9M18 17h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></i><span aria-hidden="true">03</span><h3>Theme customization</h3><p>Dawn, Minimog, Prestige and more, tailored to your exact requirements.</p><a href="#contact" aria-label="Ask about theme customization"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-3M9 20v-5M14 20v-7M19 20v-9M4 13l6-5 3 2 7-6M15 4h5v5"/></svg></i><span aria-hidden="true">04</span><h3>Conversion optimization</h3><p>Better product pages, landing pages, CTAs, navigation and customer journeys.</p><a href="#contact" aria-label="Ask about conversion optimization"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.500" width="12" height="19" rx="2.500"/><path d="M11 18h2"/></svg></i><span aria-hidden="true">05</span><h3>Mobile optimization</h3><p>Layouts that work properly across mobile, tablet and desktop.</p><a href="#contact" aria-label="Ask about mobile optimization"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article><article><i class="sx-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6a4 4 0 0 0-5 5L4 16.500 7.500 20l5.500-5.500a4 4 0 0 0 5-5l-2.800 2.800-3-.700-.700-3z"/></svg></i><span aria-hidden="true">06</span><h3>Bug fixes</h3><p>Fast fixes for layout issues, Liquid errors and responsive problems.</p><a href="#contact" aria-label="Ask about bug fixes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M5 12h14M13 6l6 6-6 6'/></svg></a></article></div>
 </div></section>
 
-<section id="work"><div class="wrap">
-  <h2>Selected Shopify projects.</h2>
+<section id="work" class="wx"><div class="wrap">
+  <p class="wx-badge">Work</p>
+  <h2>Selected Shopify <em>projects.</em></h2>
   <div class="fl" id="fl" role="group" aria-label="Filter projects">
     <button class="on" data-f="all">All</button><button data-f="apparel">Apparel</button><button data-f="food">Food and wellness</button><button data-f="baby">Baby and family</button><button data-f="lifestyle">Home and lifestyle</button><button data-f="specialty">Specialty</button>
   </div>
@@ -557,9 +570,10 @@ function peek(card,name){
     const travel=img.offsetHeight-box.clientHeight;
     img.style.setProperty('--t',Math.min(Math.max(travel/70,5),24)+'s');
     box.classList.add('has-full');img.offsetHeight;box.classList.add('peek')}};
-  const on=()=>{over=true;
-    if(!img){img=new Image();img.className='full';img.alt=name+' full page preview';img.onload=start;img.onerror=()=>img.remove();img.src=src();box.append(img)}
-    else start()};
+  const load=()=>{if(img)return;img=new Image();img.className='full';img.alt=name+' full page preview';img.onload=()=>{box.classList.add('has-full');start()};img.onerror=()=>img.remove();img.src=src();box.append(img)};
+  const on=()=>{over=true;if(img)start();else load()};
+  const cover=()=>{if(window.SHOTS&&window.SHOTS[slug])load()};
+  if(window.SHOTS)cover();else document.addEventListener('DOMContentLoaded',cover);
   const off=()=>{over=false;box.classList.remove('peek')};
   card.addEventListener('pointerenter',on);card.addEventListener('pointerleave',off);
   card.addEventListener('focusin',on);card.addEventListener('focusout',off);
